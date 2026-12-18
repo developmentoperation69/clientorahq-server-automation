@@ -1,0 +1,28 @@
+CLIENTORAHQ - DOCKER NETWORK EVIDENCE
+
+Date: 18 December 2026
+
+Network Name:
+chq-lab-network
+
+Network Driver:
+bridge
+
+Subnet:
+172.27.0.0/16
+
+Gateway:
+172.27.0.1
+
+Container 1:
+Name: chq-lab-machine1
+IP Address: 172.27.0.2
+
+Container 2:
+Name: chq-lab-machine2
+IP Address: 172.27.0.3
+
+Verification:
+Both containers are connected to the same user-defined Docker bridge network.
+
+SSH communication between the containers was successfully verified using Docker DNS hostname resolution.

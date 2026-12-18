@@ -1,0 +1,36 @@
+CLIENTORAHQ - SSH VERIFICATION EVIDENCE
+
+Date: 18 December 2026
+
+Source Machine:
+lab-machine1
+
+Destination Machine:
+lab-machine2
+
+SSH Command:
+ssh devops@chq-lab-machine2
+
+Authentication:
+ED25519 Public Key Authentication
+
+Result:
+SUCCESS - Passwordless SSH login verified.
+
+Remote Identity Verification:
+
+Command:
+whoami
+
+Output:
+devops
+
+Command:
+hostname
+
+Output:
+lab-machine2
+
+SSH Connection:
+Successfully established between both Docker containers
+over the private Docker network chq-lab-network.

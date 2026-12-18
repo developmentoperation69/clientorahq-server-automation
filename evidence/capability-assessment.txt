@@ -1,0 +1,26 @@
+CLIENTORAHQ - LINUX CAPABILITY ASSESSMENT
+
+Date: 18 December 2026
+
+Assessment Tool:
+capsh --print
+
+Machine 1:
+Container: chq-lab-machine1
+Result: CAP_NET_ADMIN unavailable
+
+Machine 2:
+Container: chq-lab-machine2
+Result: CAP_NET_ADMIN unavailable
+
+Verification:
+Both containers show !cap_net_admin in their Current IAB capability list.
+
+Impact:
+Network-level firewall administration cannot be reliably validated inside this restricted Docker environment.
+
+Security Decision:
+No firewall or Fail2ban protection is claimed as completed.
+
+Next Requirement:
+A suitable Linux virtual machine with appropriate network administration capabilities is required for further security testing.
