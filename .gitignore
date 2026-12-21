@@ -24,3 +24,8 @@ logs/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Staging secrets and TLS private keys
+staging/.env
+staging/certs/*
+!staging/certs/.gitkeep

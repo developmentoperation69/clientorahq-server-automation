@@ -1,0 +1,65 @@
+---
+- name: Deploy ClientoraHQ staging environment
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    staging_dir: "{{ playbook_dir }}/../staging"
+
+  tasks:
+    - name: Validate staging Docker Compose configuration
+      ansible.builtin.command:
+        cmd: docker compose -f compose.yml config --quiet
+        chdir: "{{ staging_dir }}"
+      changed_when: false
+
+    - name: Start PostgreSQL database
+      community.docker.docker_compose_v2:
+        project_src: "{{ staging_dir }}"
+        project_name: chq-staging
+        files:
+          - compose.yml
+        services:
+          - db
+        state: present
+        build: never
+      register: staging_database
+
+    - name: Wait until PostgreSQL is healthy
+      ansible.builtin.command:
+        cmd: docker inspect --format '{{ "{{" }}.State.Health.Status{{ "}}" }}' chq-staging-db
+      register: db_health
+      changed_when: false
+      until: db_health.stdout == "healthy"
+      retries: 30
+      delay: 2
+
+    - name: Build migration image
+      ansible.builtin.command:
+        cmd: docker compose -f compose.yml build migrate
+        chdir: "{{ staging_dir }}"
+      changed_when: false
+
+    - name: Run Drizzle database migrations
+      ansible.builtin.command:
+        cmd: docker compose -p chq-staging -f compose.yml run --rm --no-deps migrate
+        chdir: "{{ staging_dir }}"
+      register: migration_result
+      changed_when: false
+
+    - name: Deploy staging application and Nginx
+      community.docker.docker_compose_v2:
+        project_src: "{{ staging_dir }}"
+        project_name: chq-staging
+        files:
+          - compose.yml
+        services:
+          - app
+          - nginx
+        state: present
+        build: policy
+        recreate: auto
+      register: staging_deployment
+      changed_when: staging_deployment.actions | rejectattr('status', 'equalto', 'Waiting') | list | length > 0
+
