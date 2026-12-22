@@ -14,10 +14,8 @@ services:
       retries: 5
 
   migrate:
-    build:
-      context: /home/usama/clientorahq-self-hosting
-      dockerfile: Dockerfile
-      target: migrate
+    image: ghcr.io/developmentoperation69/clientorahq-self-hosting-migrate:${RELEASE_VERSION:?RELEASE_VERSION must be set}
+    pull_policy: always
     env_file:
       - .env
     depends_on:
@@ -26,9 +24,8 @@ services:
     restart: "no"
 
   app:
-    build:
-      context: /home/usama/clientorahq-self-hosting
-      dockerfile: Dockerfile
+    image: ghcr.io/developmentoperation69/clientorahq-self-hosting:${RELEASE_VERSION:?RELEASE_VERSION must be set}
+    pull_policy: always
     container_name: chq-staging-app
     restart: unless-stopped
     env_file:

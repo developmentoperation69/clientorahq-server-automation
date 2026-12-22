@@ -35,9 +35,9 @@
       retries: 30
       delay: 2
 
-    - name: Build migration image
+    - name: Pull release application and migration images
       ansible.builtin.command:
-        cmd: docker compose -f compose.yml build migrate
+        cmd: docker compose -p chq-staging -f compose.yml pull app migrate
         chdir: "{{ staging_dir }}"
       changed_when: false
 
@@ -58,8 +58,12 @@
           - app
           - nginx
         state: present
-        build: policy
+        build: never
         recreate: auto
       register: staging_deployment
-      changed_when: staging_deployment.actions | rejectattr('status', 'equalto', 'Waiting') | list | length > 0
+      changed_when: >-
+        staging_deployment.actions
+        | selectattr('what', 'equalto', 'container')
+        | rejectattr('status', 'equalto', 'Waiting')
+        | list | length > 0
 
