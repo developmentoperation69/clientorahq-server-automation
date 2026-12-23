@@ -13,3 +13,17 @@ chq-staging-green-app | Up 4 minutes (healthy) | ghcr.io/developmentoperation69/
 chq-staging-app | Up 24 hours (healthy) | ghcr.io/developmentoperation69/clientorahq-self-hosting:v1.0.0
 chq-staging-db | Up 24 hours (healthy) | postgres:16-alpine
 chq-staging-nginx | Up 27 hours | nginx:alpine
+
+ROLLBACK VERIFICATION
+Blue v1.0.0 restored successfully.
+Blue HTTPS response: HTTP 200
+Blue application direct test: HTTP 200
+Green v1.1.0 remained running.
+
+FINAL ACTIVE STATE
+Nginx backend: green-app:3000
+Final HTTPS response: HTTP 200
+Final release: v1.1.0
+Green health: healthy
+Blue health: healthy
+Rollback capability: verified
