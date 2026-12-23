@@ -27,3 +27,13 @@ Final release: v1.1.0
 Green health: healthy
 Blue health: healthy
 Rollback capability: verified
+
+===== BLUE-GREEN CUTOVER MONITORING =====
+Test: Blue v1.0.0 to Green v1.1.0
+Monitoring URL: https://localhost:8443/
+First request: 2026-12-23T22:33:21.570+0500
+Last request: 2026-12-23T22:36:29.117+0500
+Total requests: 600
+Successful HTTP 200: 600
+Failed requests: 0
+Result: No failed requests observed during monitored cutover.
