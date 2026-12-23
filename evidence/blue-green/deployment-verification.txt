@@ -1,0 +1,15 @@
+CLIENTORAHQ BLUE-GREEN DEPLOYMENT
+Date: Wed Dec 23 08:08:34 PM PKT 2026
+Blue: v1.0.0
+Green: v1.1.0
+HTTPS Status: 200
+Release Label: v1.1.0
+Total Requests: 200
+Successful Requests: 200
+Failed Requests: 0
+
+CONTAINER STATUS
+chq-staging-green-app | Up 4 minutes (healthy) | ghcr.io/developmentoperation69/clientorahq-self-hosting:v1.1.0
+chq-staging-app | Up 24 hours (healthy) | ghcr.io/developmentoperation69/clientorahq-self-hosting:v1.0.0
+chq-staging-db | Up 24 hours (healthy) | postgres:16-alpine
+chq-staging-nginx | Up 27 hours | nginx:alpine
