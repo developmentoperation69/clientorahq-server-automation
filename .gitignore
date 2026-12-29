@@ -29,3 +29,11 @@ Thumbs.db
 staging/.env
 staging/certs/*
 !staging/certs/.gitkeep
+monitoring/.env
+
+# Monitoring temporary and backup files
+*.backup
+*.pre-*
+*.pid
+monitoring/node-exporter/textfile-collector/backup.prom
+staging/nginx/default.conf.*-backup

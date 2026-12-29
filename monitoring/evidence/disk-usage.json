@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"device":"/dev/sda2","fstype":"ext4","instance":"node-exporter:9100","job":"node-exporter","mountpoint":"/"},"value":[1798567356.941,"84.48459090772637"]}]}}
